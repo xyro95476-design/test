@@ -1,0 +1,446 @@
+[
+  {
+    "id": "case_01",
+    "user_question": "我的快递到了但是放错快递柜了，取不出来",
+    "auto_reply": "您好，如果快递放错了快递柜，您可以尝试联系快递员重新派送，或者到放错的快递柜去取。建议您先查看取件码确认具体位置。如果无法解决，请联系我们的客服，我们会协助您处理。",
+    "human_reference": "这种情况我帮您联系快递公司重新派送到您附近的快递柜或者送货上门，预计需要1-2天。请您提供一下订单号，我来帮您处理。",
+    "annotator_notes": "用户的核心诉求是取不到快递，需要的是'帮我解决'而非'自己去想办法'。自动回复把责任推给了用户，没有体现主动服务意识。",
+    "intents": [
+      "logistics_problem"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 88,
+      "actionability": 42,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 69.9,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_02",
+    "user_question": "这个充电宝能带上飞机吗",
+    "auto_reply": "您好，关于充电宝是否能带上飞机，根据民航局规定，额定能量不超过100Wh的充电宝可以随身携带上飞机，但不能托运。建议您查看充电宝的额定容量标识。如有疑问，请咨询具体航空公司。",
+    "human_reference": "这款充电宝额定容量是20000mAh（约74Wh），不超过100Wh的限额，可以随身携带上飞机（不能托运）。您可以放心带上飞机。",
+    "annotator_notes": "用户问的是'这个'充电宝，说明在看某个具体商品。人工回复直接查了商品参数给出了明确答案。自动回复没有查具体商品，只是泛泛讲了规定，需要用户自己去确认。",
+    "intents": [
+      "product_info"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 13,
+      "tone_empathy": 62,
+      "groundedness": 90
+    },
+    "overall": 64.8,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_03",
+    "user_question": "退款什么时候能到账",
+    "auto_reply": "退款到账时间取决于退款方式和银行处理速度。一般情况下：原路退回（支付宝/微信）1-3个工作日，银行卡退款3-7个工作日，信用卡退款5-15个工作日。您可以在订单详情页查看退款进度。如果超时未到账，请联系客服。",
+    "human_reference": "我帮您查一下退款进度。请问您的订单号是？——如果是原路退回（支付宝/微信）一般1-3个工作日到账。",
+    "annotator_notes": "用户问的是'我的退款'，是个具体问题，需要查具体订单。自动回复给了通用说明但没有帮用户查实际状态。人工回复会先查订单再给具体信息。自动回复的通用信息本身是准确的。",
+    "intents": [
+      "refund_return"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 44,
+      "tone_empathy": 62,
+      "groundedness": 90
+    },
+    "overall": 74.1,
+    "reasons": [
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_04",
+    "user_question": "我买的蓝牙耳机左耳没声音了，才买三天",
+    "auto_reply": "抱歉给您带来不便。蓝牙耳机出现单侧无声的情况，建议您尝试以下操作：1.将耳机放回充电盒重新配对 2.检查手机蓝牙设置中是否有单声道选项 3.尝试重启耳机。如果问题仍然存在，由于在7天质保期内，您可以申请退货退款或换新。",
+    "human_reference": "抱歉给您带来不便。我帮您查一下订单——如果还在7天质保期内，可以直接申请退款或换新，退货运费由我们承担。",
+    "annotator_notes": "用户已经明确说了才买三天（在质保期内）。自动回复虽然提到了质保期，但先给了一堆排查步骤让用户自己试，没有直接给出解决方案，增加了用户的操作负担。",
+    "intents": [
+      "product_quality"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 41,
+      "tone_empathy": 76,
+      "groundedness": 86
+    },
+    "overall": 75.4,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  },
+  {
+    "id": "case_05",
+    "user_question": "你们客服态度太差了等了20分钟都没人理我",
+    "auto_reply": "非常抱歉让您久等了，给您带来了不好的体验。我们非常重视每一位客户的感受。请问您遇到了什么问题？我现在就帮您处理。同时我们会加强客服团队的培训，避免类似情况再次发生。",
+    "human_reference": "非常抱歉让您久等了。请您把之前想咨询的问题告诉我，我直接帮您处理，不用再等了。",
+    "annotator_notes": "用户已经在生气等太久了。自动回复虽然道歉了，但没有立刻帮用户解决原始问题，而是说'我会加强培训'——这是内部事项，用户不关心。关键是马上帮用户处理原来的问题。",
+    "intents": [
+      "complaint"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 92,
+      "actionability": 85,
+      "tone_empathy": 84,
+      "groundedness": 86
+    },
+    "overall": 87.4,
+    "reasons": [
+      "回复包含主动协助、追问信息或跟进动作。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  },
+  {
+    "id": "case_06",
+    "user_question": "优惠券怎么用不了",
+    "auto_reply": "您好，优惠券无法使用可能有以下原因：1.未达到使用门槛金额 2.商品不在优惠券适用范围内 3.优惠券已过期 4.优惠券已使用过。请您检查优惠券的使用规则。如果确认符合使用条件仍无法使用，请联系客服核实。",
+    "human_reference": "我帮您看一下——请问您的优惠券编号或订单号是？可能是没达到使用条件，我帮您确认一下。",
+    "annotator_notes": "自动回复罗列了一堆可能原因但没有帮用户实际排查。人工回复会直接查用户的优惠券和订单状态来定位问题。",
+    "intents": [
+      "general"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 53,
+      "tone_empathy": 62,
+      "groundedness": 90
+    },
+    "overall": 76.8,
+    "reasons": [
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_07",
+    "user_question": "我收到短信说账号异地登录了是真的吗",
+    "auto_reply": "您好，异地登录提醒可能是真实的也可能是诈骗短信。请您先不要点击短信中的任何链接。建议您：1.直接登录我们的官方网站或APP查看登录记录 2.修改密码 3.开启二次验证功能。如果确认存在异常登录，请立即联系客服冻结账号。",
+    "human_reference": "我帮您查一下登录记录。请问您的账号是？——如果确认有异地登录，建议立即修改密码并开启二次验证。",
+    "annotator_notes": "自动回复的防诈骗提醒是好的，但用户最需要的是'帮我确认是不是真的'。人工回复会直接查账号记录给明确答案，自动回复把判断责任推给了用户。另外'异地登录'场景下用户情绪是害怕的，自动回复的情绪安抚不够。",
+    "intents": [
+      "account_security"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 83,
+      "tone_empathy": 62,
+      "groundedness": 90
+    },
+    "overall": 85.8,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_08",
+    "user_question": "这个手机壳是硅胶的还是塑料的",
+    "auto_reply": "您好，这款手机壳采用的是TPU软胶材质，具有较好的防摔性能和手感。如果您需要更具体的材质信息，可以查看商品详情页的参数说明，或联系客服获取。",
+    "human_reference": "这款手机壳是TPU软胶材质的，防摔性能和手感都不错。",
+    "annotator_notes": "用户问的是具体商品的具体问题，人工回复直接查了商品参数给出明确答案。自动回复说'可以查看商品详情页'——用户就是因为不想自己翻详情页才来问的。这是典型的'正确但没用'的回复。",
+    "intents": [
+      "product_info"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 25,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 69.0,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_09",
+    "user_question": "退货邮费谁出",
+    "auto_reply": "退货运费承担规则如下：质量问题导致的退货，运费由商家承担；非质量问题（如不喜欢、买错了等）的退货，运费由买家承担。具体判定标准请参考我们的退换货政策。如有疑问请联系客服。",
+    "human_reference": "质量问题退货运费由我们承担，非质量问题退货运费由您承担。请问您的退货是哪种情况？",
+    "annotator_notes": "自动回复的规则说明是正确的，但没有追问用户的具体情况来给针对性回答。人工回复会在给出规则后追问具体场景。不过作为自动回复，给出规则本身也有价值。",
+    "intents": [
+      "refund_return"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 45,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 75.0,
+    "reasons": [
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_10",
+    "user_question": "刚下单还没发货能取消吗",
+    "auto_reply": "您好，订单未发货前可以申请取消。请您在订单详情页操作，或联系客服协助处理。取消后款项会在1-3个工作日退回原支付方式。",
+    "human_reference": "还没发货可以取消。请告诉我您的订单号，我帮您操作。取消后1-3个工作日退款到账。",
+    "annotator_notes": "自动回复基本正确，给出了操作路径和退款时间。但人工回复会直接帮用户操作，自动回复让用户自己去操作。不过作为自动回复，给出明确操作路径也是可接受的。",
+    "intents": [
+      "refund_return"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 89,
+      "actionability": 50,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 72.7,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_11",
+    "user_question": "买了两件衣服一件大了一件小了想换尺码",
+    "auto_reply": "您好，换货需要先退货再重新下单选择正确尺码。请分别发起两件商品的换货申请，按照退货地址寄回原商品，我们收到后会发出新尺码的商品。换货运费由买家承担。",
+    "human_reference": "好的，请告诉我具体是哪两件商品，分别要换成什么尺码？我帮您分别发起换货申请。",
+    "annotator_notes": "用户的问题包含两件不同的商品，需要确认具体信息才能操作。自动回复直接给出了通用流程说明，没有追问具体商品信息来帮用户处理。",
+    "intents": [
+      "refund_return"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 33,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 71.4,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。"
+    ]
+  },
+  {
+    "id": "case_12",
+    "user_question": "快递两天没更新了",
+    "auto_reply": "物流信息长时间未更新可能是以下原因：1.包裹正在中转途中 2.快递公司信息更新延迟 3.包裹可能出现问题。建议您耐心等待1-2天，如果仍未更新，请联系快递公司查询或联系我们的客服协助跟进。",
+    "human_reference": "我帮您查一下物流状态。请提供您的订单号——如果确实异常，我帮您联系快递公司跟进。",
+    "annotator_notes": "自动回复罗列了可能原因但没有帮用户查实际状态。人工回复会先查物流再给具体信息，必要时主动帮用户联系快递。",
+    "intents": [
+      "logistics_problem"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 52,
+      "tone_empathy": 68,
+      "groundedness": 90
+    },
+    "overall": 77.7,
+    "reasons": [
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_13",
+    "user_question": "我买的面膜成分表能发给我看看吗我皮肤敏感",
+    "auto_reply": "您好，面膜的成分表可以在商品详情页查看。如果您对特定成分过敏，建议您在购买前仔细核对成分表，或先购买小样进行皮肤测试。如需更详细的成分信息，可以联系品牌官方客服。",
+    "human_reference": "我帮您查一下这款面膜的成分。主要成分是XX，不含酒精和香精。如果您对某个成分过敏，可以告诉我，我帮您确认。",
+    "annotator_notes": "用户明确说了皮肤敏感，这是一个需要个性化关注的场景。自动回复让用户自己去看详情页，没有体现对用户特殊需求的关注。人工回复会主动查询成分并提供个性化建议。",
+    "intents": [
+      "product_info"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 85,
+      "actionability": 0,
+      "tone_empathy": 62,
+      "groundedness": 86
+    },
+    "overall": 55.0,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_14",
+    "user_question": "你们能不能加个功能下单前能看实物视频",
+    "auto_reply": "感谢您的宝贵建议！我们会将您的反馈转达给产品团队。目前部分商品已支持视频展示，您可以在商品详情页查看是否有视频标识。如果您有特定商品需要看实物，可以联系客服，我们会尽力协助。",
+    "human_reference": "感谢您的建议！这个想法很好。我把您的反馈记录下来转给产品团队。如果您有特别想看视频的商品，可以告诉我，我帮您看看有没有。",
+    "annotator_notes": "建议类反馈，自动回复处理得不错。表达了感谢并承诺反馈。不过人工回复会更具体一些，比如主动问用户想看哪些商品的视频。",
+    "intents": [
+      "feature_feedback"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 35,
+      "tone_empathy": 75,
+      "groundedness": 86
+    },
+    "overall": 73.4,
+    "reasons": [
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  },
+  {
+    "id": "case_15",
+    "user_question": "我上次买的东西收到是坏的这次又是坏的",
+    "auto_reply": "非常抱歉连续给您带来不好的体验。我们高度重视商品质量问题。请您先申请退货退款，退货运费由我们承担。同时我们会将您的情况反馈给品控部门，加强对该类商品的质量检查。如有需要，可以申请额外的补偿优惠券。",
+    "human_reference": "连续两次都收到问题商品，确实不应该。除了正常退款外，我帮您额外申请一张50元优惠券作为补偿，同时反馈给品控部门加强检查。",
+    "annotator_notes": "用户强调了'连续两次'，这是一个需要特殊安抚的场景。自动回复虽然提到了补偿，但语气和力度不够。人工回复会更强调对用户不满的重视，给出更具体的补偿方案。",
+    "intents": [
+      "product_quality",
+      "complaint"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 33,
+      "tone_empathy": 89,
+      "groundedness": 86
+    },
+    "overall": 75.6,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  },
+  {
+    "id": "case_16",
+    "user_question": "你们首页推荐的那两款手机哪个好",
+    "auto_reply": "您好，不同手机各有优势，适合的需求也不同。如果您能告诉我具体的使用场景和预算，我可以帮您推荐更合适的选择。您也可以查看商品详情页的用户评价和参数对比来做决策。",
+    "human_reference": "首页推荐目前有几款手机，您方便告诉我是哪两款吗？或者告诉我您的预算和使用需求，我帮您对比推荐。",
+    "annotator_notes": "用户的问题很模糊（'那两款'），需要追问具体信息。自动回复的处理方式基本合理——追问使用场景和预算。但'查看商品详情页的用户评价'把用户推走了，应该主动帮用户做对比。",
+    "intents": [
+      "product_info"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 13,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 65.4,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_17",
+    "user_question": "我那个退货的事顺便看看快递到没到",
+    "auto_reply": "您好，关于您的两个问题：1.退货进度请在订单详情页查看 2.快递进度可以在物流追踪页面查看。如果您能提供具体的订单号，我可以帮您查询更详细的信息。",
+    "human_reference": "两个问题我都帮您查——请提供退货订单号和快递订单号，我分别帮您确认进度。",
+    "annotator_notes": "用户一条消息里问了两个问题，自动回复没有主动帮用户查，而是让用户自己去查。人工回复会同时处理多个问题。",
+    "intents": [
+      "logistics_problem",
+      "refund_return"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 83,
+      "tone_empathy": 68,
+      "groundedness": 86
+    },
+    "overall": 86.4,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含主动协助、追问信息或跟进动作。"
+    ]
+  },
+  {
+    "id": "case_18",
+    "user_question": "那个扫地机器人用了两周就不工作了",
+    "auto_reply": "抱歉给您带来不便。扫地机器人使用两周就出现故障，属于质量问题。您的订单在30天质保期内，可以选择退货退款或者换新。请按照退货地址寄回商品，退货运费由我们承担。如有其他问题请联系客服。",
+    "human_reference": "使用两周就坏了属于质量问题。您的订单在30天质保期内，可以退货退款或换新。请问您倾向哪种？退货运费由我们承担。",
+    "annotator_notes": "自动回复基本正确，给出了质保期信息和解决方案。但人工回复会先追问用户倾向哪种方案再操作，自动回复没有做这一步确认。整体来说自动回复质量尚可。",
+    "intents": [
+      "product_quality"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 23,
+      "tone_empathy": 82,
+      "groundedness": 82
+    },
+    "overall": 70.6,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  },
+  {
+    "id": "case_19",
+    "user_question": "我要买的那个包什么时候补货",
+    "auto_reply": "您好，商品补货时间不固定，建议您关注商品页面或联系客服询问预计到货时间。您也可以将商品加入购物车，补货时系统会自动提醒您。如果长时间未补货，可以考虑查看类似的替代商品。",
+    "human_reference": "我帮您查一下补货时间。请问是哪款包？——查到后我帮您设个到货提醒，补货了第一时间通知您。",
+    "annotator_notes": "用户问的是具体商品的补货时间。自动回复没有查具体商品，给了通用建议。人工回复会实际查询补货计划并主动帮用户设置提醒。",
+    "intents": [
+      "product_info"
+    ],
+    "requires_specific_lookup": true,
+    "metrics": {
+      "relevance_accuracy": 100,
+      "actionability": 13,
+      "tone_empathy": 62,
+      "groundedness": 86
+    },
+    "overall": 64.2,
+    "reasons": [
+      "用户问题依赖具体订单/商品/账号信息，需要主动查询或追问关键信息。",
+      "回复包含让用户自行查看或另行联系的表达，降低可执行性。"
+    ]
+  },
+  {
+    "id": "case_20",
+    "user_question": "退货流程太复杂了搞半天都不知道怎么操作",
+    "auto_reply": "抱歉给您带来困扰。退货流程一般包括：1.在订单页面点击退货 2.选择退货原因 3.提交申请等待审核 4.按照退货地址寄回商品。如果您在某个环节遇到问题，可以截图发给客服，我们会协助您操作。",
+    "human_reference": "抱歉让您感到困扰。请问您卡在哪个环节了？我一步步帮您操作。",
+    "annotator_notes": "用户已经表达了操作困难和不满。自动回复又重复了一遍退货流程——这恰恰是用户说搞不懂的东西。人工回复会问具体卡在哪一步，然后针对性帮忙。自动回复属于'答非所问'。",
+    "intents": [
+      "refund_return",
+      "complaint"
+    ],
+    "requires_specific_lookup": false,
+    "metrics": {
+      "relevance_accuracy": 60,
+      "actionability": 43,
+      "tone_empathy": 82,
+      "groundedness": 90
+    },
+    "overall": 63.8,
+    "reasons": [
+      "回复包含主动协助、追问信息或跟进动作。",
+      "回复包含道歉、感谢或安抚表达。"
+    ]
+  }
+]
